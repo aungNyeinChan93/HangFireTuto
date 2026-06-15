@@ -1,0 +1,6 @@
+@HangFireTuto.api_HostAddress = http://localhost:5076
+
+GET {{HangFireTuto.api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
