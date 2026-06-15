@@ -66,9 +66,16 @@ namespace HangFireTuto.api.Features.Jobs
         [Route("JobManager")]
         public async Task<IActionResult> JobManager(IRecurringJobManager jobManager)
         {
-            jobManager.Trigger("START");
-            jobManager.AddOrUpdate("Job:Email", () => _emailService.SendEmailAsync("Welcome Email"), Cron.Minutely);
+            jobManager.AddOrUpdate("Job:Email(Minutely)", () => _emailService.SendEmailAsync("Welcome Email"), Cron.Minutely);
             return Ok("[JobManager] Email Start");
+        }
+
+        [HttpGet]
+        [Route("BackGroundJob")]
+        public async Task<IActionResult> BackGroundJob()
+        {
+            _backgroundJobClient.Enqueue<EmailService>(x => x.SendEmailAsync("Hi"));
+            return Ok();
         }
 
 
